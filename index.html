@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tomás Fontes">
 <title>Tomás Fontes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,192 +10,261 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --black:#080808; --white:#f6f3ee; --acid:#d9ff32; --pink:#ff2f8a;
-  --blue:#3d28ff; --orange:#ff681f; --cyan:#20e6e1;
+  --bg:#08090b; --panel:#111317; --text:#f7f7f4; --muted:#a7a8ad;
+  --lime:#d9ff21; --blue:#263fff; --line:rgba(255,255,255,.13);
   --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif;
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden}
-a{color:inherit;text-decoration:none}button{font:inherit}
-#loader{position:fixed;inset:0;background:#000;z-index:999;display:grid;place-items:center;transition:opacity .8s ease}
-#loader.hide{opacity:0;pointer-events:none}.loader-name{font:var(--serif);font-size:clamp(3rem,10vw,9rem);letter-spacing:-.07em}
-#topbar{position:fixed;z-index:100;top:0;left:0;width:100%;padding:22px 4vw;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff}
-.logo{font-weight:700;letter-spacing:-.05em}.menu{display:flex;gap:28px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.menu a:hover{color:var(--acid)}
-.hero{height:180vh;position:relative;background:#000}
-.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;transform:scale(1.06);filter:saturate(1.08) contrast(1.05)}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.18) 42%,rgba(0,0,0,.85));pointer-events:none}
-.hero-title{position:absolute;left:4vw;bottom:8vh;font:500 clamp(5rem,14vw,14rem)/.78 var(--serif);letter-spacing:-.075em;z-index:2;transform-origin:left bottom;will-change:transform,opacity}
-.hero-scroll{position:absolute;right:4vw;bottom:7vh;z-index:2;font-size:.68rem;text-transform:uppercase;letter-spacing:.18em}
-.sound{position:absolute;right:4vw;top:50%;z-index:3;width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.12);color:#fff;backdrop-filter:blur(10px);cursor:pointer}
-.sound:hover{background:var(--acid);color:#111;border-color:var(--acid)}
-.intro{min-height:100vh;display:grid;grid-template-columns:1fr 2fr;gap:8vw;padding:13vw 4vw;background:var(--white);color:var(--black);align-items:start}
-.label{font-size:.68rem;text-transform:uppercase;letter-spacing:.16em}
-.intro h2{font:500 clamp(4rem,9vw,10rem)/.8 var(--serif);letter-spacing:-.07em;margin:0;max-width:1000px}
-.intro-copy{font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.25;max-width:750px;margin-top:2rem}
-.statement{min-height:120vh;position:relative;background:var(--acid);color:#111;overflow:hidden;display:flex;align-items:center;padding:8vw 4vw}
-.statement .word{font:500 clamp(7rem,20vw,22rem)/.72 var(--serif);letter-spacing:-.08em;will-change:transform;white-space:nowrap}
-.image-section{height:180vh;position:relative}
-.image-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
-.image-sticky img{width:72vw;height:78vh;object-fit:cover;will-change:transform;transform:scale(1.18)}
-.image-caption{position:absolute;left:5vw;bottom:8vh;font:500 clamp(2.5rem,6vw,6rem)/.85 var(--serif);letter-spacing:-.06em;z-index:2}
-.image-meta{position:absolute;right:5vw;bottom:8vh;text-align:right;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;z-index:2}
-.work{padding:12vw 4vw;background:#101010}
-.work-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:7vw}
-.work-head h2{font:500 clamp(4rem,9vw,10rem)/.78 var(--serif);letter-spacing:-.07em;margin:0}
-.work-list{border-top:1px solid rgba(255,255,255,.3)}
-.work-item{min-height:180px;border-bottom:1px solid rgba(255,255,255,.3);display:grid;grid-template-columns:80px 1fr 180px;align-items:center;gap:30px;transition:background .4s,color .4s;padding:20px 0}
-.work-item:hover{background:var(--pink);color:#111;padding-left:25px;padding-right:25px}
-.work-num,.work-type{font-size:.68rem;text-transform:uppercase;letter-spacing:.15em}
-.work-title{font:500 clamp(3rem,7vw,7rem)/.8 var(--serif);letter-spacing:-.06em}
-.projects{background:var(--white);color:#111;padding:12vw 4vw}
-.projects h2{font:500 clamp(4rem,9vw,10rem)/.78 var(--serif);letter-spacing:-.07em;margin:0 0 8vw}
-.project{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;margin-bottom:8vw;overflow:hidden}
-.project img{width:100%;height:100%;min-height:620px;object-fit:cover;display:block}
-.project:nth-of-type(odd) img{transform-origin:center}
-.project-info{padding:6vw;display:flex;flex-direction:column;justify-content:space-between}
-.project-info h3{font:500 clamp(3rem,6vw,7rem)/.82 var(--serif);letter-spacing:-.06em;margin:0}
-.project-info p{font-size:1.1rem;line-height:1.45;max-width:480px}
-.project-tag{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase}
-.final{min-height:100svh;background:var(--pink);color:#111;padding:8vw 4vw;display:flex;flex-direction:column;justify-content:space-between}
-.final h2{font:500 clamp(5rem,16vw,17rem)/.72 var(--serif);letter-spacing:-.08em;margin:0}
-.final-row{display:flex;justify-content:space-between;align-items:end;gap:30px;font-size:.8rem;text-transform:uppercase;letter-spacing:.13em}
-.final a{text-decoration:underline;text-underline-offset:7px}
-footer{padding:22px 4vw;background:#000;color:#fff;display:flex;justify-content:space-between;font-size:.65rem;text-transform:uppercase;letter-spacing:.12em}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{max-width:100%;display:block}
+.site-nav{
+  position:fixed;top:0;left:0;width:100%;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px clamp(20px,5vw,72px);
+  background:linear-gradient(180deg,rgba(0,0,0,.45),transparent);
+  transition:background .3s,backdrop-filter .3s;
+}
+.site-nav.scrolled{background:rgba(8,9,11,.76);backdrop-filter:blur(16px)}
+.logo{font-weight:700;letter-spacing:-.055em;font-size:1.05rem}
+.nav-links{display:flex;gap:30px;font-size:.68rem;text-transform:uppercase;letter-spacing:.15em}
+.nav-links a:hover{color:var(--lime)}
+.menu-button{display:none;border:0;background:none;color:#fff;font-size:1.6rem;padding:0}
+.hero{
+  min-height:100svh;position:relative;display:flex;align-items:flex-end;
+  overflow:hidden;background:#000;
+}
+.hero-photo{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 42%;transform:scale(1.01);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.22) 54%,rgba(0,0,0,.16) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.72),transparent 48%);
+}
+.hero-content{
+  position:relative;z-index:2;width:100%;padding:0 clamp(20px,5vw,72px) clamp(34px,7vw,80px);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
+}
+.hero-title{
+  font-family:var(--sans);font-weight:700;text-transform:uppercase;
+  font-size:clamp(4.3rem,10vw,10.5rem);line-height:.82;letter-spacing:-.075em;
+}
+.hero-tools{display:flex;align-items:center;gap:24px}
+.socials{display:flex;gap:18px;align-items:center}
+.socials a{width:25px;height:25px;display:grid;place-items:center;color:var(--lime);transition:transform .2s}
+.socials a:hover{transform:translateY(-4px)}
+.socials svg{width:20px;height:20px;fill:currentColor}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase}
+.scroll-cue span{font-size:1.35rem;line-height:1}
+.sound{
+  position:absolute;right:clamp(20px,5vw,72px);top:50%;z-index:3;
+  width:48px;height:48px;border:1px solid rgba(255,255,255,.45);border-radius:50%;
+  background:rgba(0,0,0,.18);color:#fff;backdrop-filter:blur(10px);cursor:pointer;
+}
+.sound:hover{background:var(--lime);color:#111;border-color:var(--lime)}
+
+.section{padding:clamp(80px,11vw,150px) clamp(20px,5vw,72px)}
+.section-dark{background:var(--bg)}
+.section-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.17em;color:var(--lime);font-weight:700}
+.about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(35px,7vw,110px);align-items:center}
+.about-image{aspect-ratio:4/5;overflow:hidden;background:#222}
+.about-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.about-image:hover img{transform:scale(1.035)}
+.about-copy h2{
+  font:600 clamp(3rem,6vw,6.7rem)/.86 var(--serif);
+  letter-spacing:-.065em;margin:18px 0 24px;
+}
+.about-copy>p{max-width:580px;color:#d0d0d0;font-size:1rem;line-height:1.55;margin-top:22px}
+.accordion{margin-top:34px;border-top:1px solid var(--line);max-width:620px}
+.accordion details{border-bottom:1px solid var(--line)}
+.accordion summary{
+  list-style:none;cursor:pointer;padding:17px 0;
+  display:flex;justify-content:space-between;align-items:center;
+  font-weight:500;font-size:.92rem;
+}
+.accordion summary::-webkit-details-marker{display:none}
+.plus{font-size:1.4rem;color:var(--lime);font-weight:400;transition:transform .25s}
+details[open] .plus{transform:rotate(45deg)}
+.details-content{padding:0 30px 20px 0;color:#bcbec3;line-height:1.55;font-size:.9rem}
+
+.featured{background:#0d0f12}
+.featured-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}
+.featured-head h2,.gallery-head h2{
+  font:600 clamp(2.8rem,6vw,6.4rem)/.86 var(--serif);
+  letter-spacing:-.06em;margin:10px 0 0;
+}
+.view-all{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:#fff}
+.view-all span{color:var(--lime);font-size:1.2rem;margin-left:8px}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;aspect-ratio:1/1.06;overflow:hidden;border-radius:8px;background:#1b1d21}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent 55%)}
+.card:hover img{transform:scale(1.06);filter:saturate(1.1)}
+.card-copy{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}
+.card-copy h3{font:600 clamp(1.7rem,3vw,3rem)/.9 var(--serif);margin:0 0 9px;letter-spacing:-.04em}
+.card-copy p{margin:0;color:var(--lime);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+
+.gallery{background:var(--bg)}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}
+.gallery-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.gallery-grid a{aspect-ratio:1;overflow:hidden;background:#1a1b1f}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .5s,filter .5s}
+.gallery-grid a:hover img{transform:scale(1.08);filter:saturate(1.25)}
+.gallery-note{text-align:center;color:#777;font-size:.6rem;margin-top:14px}
+
+.contact{
+  position:relative;overflow:hidden;text-align:center;
+  background:radial-gradient(circle at 20% 20%,#172fbd 0,transparent 34%),
+             radial-gradient(circle at 80% 100%,#d4f000 0,transparent 34%),#0b0d14;
+}
+.contact h2{
+  font:700 clamp(4rem,10vw,10rem)/.8 var(--sans);
+  text-transform:uppercase;letter-spacing:-.075em;margin:12px 0 55px;
+}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
+.contact-card{
+  border:1px solid var(--line);padding:24px;min-height:135px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:rgba(0,0,0,.12);transition:background .25s,transform .25s;
+}
+.contact-card:hover{background:rgba(217,255,33,.1);transform:translateY(-4px)}
+.contact-icon{color:var(--lime);font-size:1.4rem}
+.contact-value{font-size:.9rem;word-break:break-word}
+.contact-type{font-size:.57rem;color:var(--lime);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-top:7px}
+footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);display:flex;justify-content:center;color:#707176;font-size:.58rem;text-transform:uppercase;letter-spacing:.1em}
+
 @media(max-width:800px){
- #topbar{padding:18px 5vw}.menu{display:none}
- .hero-title{left:5vw;bottom:10vh;font-size:clamp(4.3rem,19vw,8rem)}
- .hero-scroll{right:5vw;bottom:5vh}.sound{right:5vw;top:44%}
- .intro{grid-template-columns:1fr;padding:24vw 5vw;gap:12vw}
- .statement{padding:20vw 5vw}.statement .word{font-size:31vw}
- .image-section{height:150vh}.image-sticky img{width:88vw;height:72vh}
- .image-caption{left:5vw;bottom:11vh}.image-meta{right:5vw;bottom:6vh}
- .work{padding:22vw 5vw}.work-head{display:block}.work-item{grid-template-columns:45px 1fr;min-height:145px}.work-type{grid-column:2}.work-title{font-size:3.5rem}
- .projects{padding:22vw 5vw}.project{grid-template-columns:1fr;min-height:0;margin-bottom:20vw}.project img{min-height:520px}.project-info{min-height:55vh;padding:12vw 7vw}
- .final{padding:16vw 5vw}.final-row{display:block}.final-row div{margin-top:35px}footer{padding:20px 5vw;display:block;line-height:2}
+  .site-nav{padding:17px 20px}
+  .nav-links{display:none}
+  .menu-button{display:block}
+  .hero{min-height:100svh}
+  .hero-photo{object-position:58% center}
+  .hero-content{padding:0 20px 28px;display:block}
+  .hero-title{font-size:clamp(3.5rem,17vw,6.8rem);line-height:.84}
+  .hero-tools{margin-top:30px;justify-content:space-between}
+  .socials{gap:14px}
+  .scroll-cue{margin-left:auto}
+  .sound{top:auto;bottom:31%;right:20px;width:42px;height:42px}
+  .section{padding:82px 20px}
+  .about-grid{grid-template-columns:1fr;gap:45px}
+  .about-image{aspect-ratio:4/5}
+  .about-copy h2{font-size:clamp(3rem,13vw,5.2rem)}
+  .accordion{margin-top:27px}
+  .featured-head,.gallery-head{display:block}
+  .view-all{display:block;margin-top:18px}
+  .project-grid{grid-template-columns:1fr;gap:12px}
+  .card{aspect-ratio:1/.92}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);gap:4px}
+  .contact h2{font-size:clamp(3.4rem,15vw,6.5rem);margin-bottom:38px}
+  .contact-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .contact-card{min-height:120px;padding:17px}
+  .contact-value{font-size:.76rem}
+  footer{padding:20px}
+}
+@media(max-width:420px){
+  .hero-title{font-size:17vw}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-card{min-height:105px}
 }
 </style>
 </head>
 <body>
-<div id="loader"><div class="loader-name">TF.</div></div>
 
-<header id="topbar">
-  <a class="logo" href="#">TF.</a>
-  <nav class="menu"><a href="#sobre">Sobre</a><a href="#trabalho">Trabalho</a><a href="#projetos">Projetos</a><a href="#contacto">Contacto</a></nav>
+<header class="site-nav" id="nav">
+  <a class="logo" href="#top">TF.</a>
+  <nav class="nav-links">
+    <a href="#sobre">Sobre mim</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="menu-button" aria-label="Abrir menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
 </header>
 
-<main>
-<section class="hero" id="inicio">
-  <div class="hero-sticky">
-    <iframe class="hero-video" id="yt" src="https://www.youtube-nocookie.com/embed/bKcbUy0W2Dk?autoplay=1&mute=1&controls=0&loop=1&playlist=bKcbUy0W2Dk&modestbranding=1&rel=0&playsinline=1" title="Tomás Fontes — Showreel" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-    <div class="hero-shade"></div>
-    <div class="hero-title" id="heroTitle">Tomás<br>Fontes</div>
-    <button class="sound" id="sound" aria-label="Ativar som">♪</button>
-    <div class="hero-scroll">↓ Scroll</div>
-  </div>
-</section>
-
-<section class="intro" id="sobre">
-  <div class="label">01 —</div>
-  <div>
-    <h2>Tomás<br>Fontes.</h2>
-    <p class="intro-copy">Uma homepage que deixa o trabalho falar primeiro. O resto aparece à medida que se explora.</p>
-  </div>
-</section>
-
-<section class="statement">
-  <div class="word" id="movingWord">TRABALHO</div>
-</section>
-
-<section class="image-section">
-  <div class="image-sticky">
-    <img id="parallax1" src="assets/tom-01-market.jpg" alt="Tomás Fontes">
-    <div class="image-caption">Fora<br>do palco.</div>
-    <div class="image-meta">02 — Imagem</div>
-  </div>
-</section>
-
-<section class="work" id="trabalho">
-  <div class="work-head">
-    <div class="label">03 — Trabalho</div>
-    <h2>O que faço.</h2>
-  </div>
-  <div class="work-list">
-    <a class="work-item" href="#projetos"><span class="work-num">01</span><span class="work-title">Teatro</span><span class="work-type">Palco / Musical</span></a>
-    <a class="work-item" href="#projetos"><span class="work-num">02</span><span class="work-title">Câmara</span><span class="work-type">Vídeo / Cinema</span></a>
-    <a class="work-item" href="#projetos"><span class="work-num">03</span><span class="work-title">Performance</span><span class="work-type">Corpo / Circo</span></a>
-    <a class="work-item" href="#projetos"><span class="work-num">04</span><span class="work-title">Criação</span><span class="work-type">Projetos autorais</span></a>
-  </div>
-</section>
-
-<section class="image-section">
-  <div class="image-sticky">
-    <img id="parallax2" src="assets/tom-02-neon.jpg" alt="Tomás Fontes em ambiente colorido">
-    <div class="image-caption">Cor.<br>Movimento.</div>
-    <div class="image-meta">04 — Performance</div>
-  </div>
-</section>
-
-<section class="projects" id="projetos">
-  <div class="label">05 — Projetos</div>
-  <h2>Agora.</h2>
-  <article class="project">
-    <img src="assets/tom-03-london.jpg" alt="Tomás Fontes em Londres">
-    <div class="project-info">
-      <div><div class="project-tag">Projeto 01</div><h3>Certamente<br>que não é<br>Certo</h3></div>
-      <p>Livro e universo artístico de Tomás Fontes. Esta área pode crescer com imagens, excertos, imprensa e ligações para compra.</p>
+<main id="top">
+<section class="hero">
+  <img class="hero-photo" src="assets/tom-01-market.jpg" alt="Tomás Fontes">
+  <div class="hero-content">
+    <div class="hero-title">Tomás<br>Fontes</div>
+    <div class="hero-tools">
+      <div class="socials" aria-label="Redes sociais">
+        <a href="https://instagram.com/otomasfontes" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm10.6 1.65a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2A2.8 2.8 0 1 0 12 14.8 2.8 2.8 0 0 0 12 9.2z"/></svg></a>
+        <a href="https://www.tiktok.com/@otomasfontes" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15.6 2h3.1c.3 1.7 1.3 3.1 3.3 3.7v3.2c-1.2 0-2.4-.3-3.4-.9v7.1a6 6 0 1 1-5.2-5.9v3.3a2.7 2.7 0 1 0 2 2.6V2z"/></svg></a>
+        <a href="https://www.youtube.com/watch?v=bKcbUy0W2Dk" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9zM9.7 15.8V8.2l6.5 3.8-6.5 3.8z"/></svg></a>
+        <a href="mailto:contacto@tomasfontes.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3.2v.4l9 5.7 9-5.7v-.4H3zm18 2.8-8.4 5.3a1.1 1.1 0 0 1-1.2 0L3 10v8h18v-8z"/></svg></a>
+      </div>
+      <div class="scroll-cue"><span>↓</span>Scroll</div>
     </div>
-  </article>
-  <article class="project">
-    <img src="assets/tom-04-portrait.jpg" alt="Retrato de Tomás Fontes">
-    <div class="project-info">
-      <div><div class="project-tag">Projeto 02</div><h3>Entramos<br>em<br>Contacto</h3></div>
-      <p>Projeto de teatro musical contemporâneo. Aqui podemos colocar sinopse, equipa, fotografias, trailer e datas.</p>
-    </div>
-  </article>
+  </div>
 </section>
 
-<section class="final" id="contacto">
-  <div><div class="label">06 — Contacto</div><h2>Tomás<br>Fontes.</h2></div>
-  <div class="final-row"><a href="mailto:ola@tomasfontes.com">ola@tomasfontes.com</a><div>@otomasfontes<br>Instagram</div></div>
+<section class="section section-dark" id="sobre">
+  <div class="about-grid">
+    <div class="about-image"><img src="assets/tom-04-portrait.jpg" alt="Retrato de Tomás Fontes"></div>
+    <div class="about-copy">
+      <div class="section-label">Sobre mim</div>
+      <p>Desde pequeno que o palco é um lugar onde posso contar histórias, experimentar, criar e comunicar. Cada projeto é uma nova versão de mim.</p>
+      <div class="accordion">
+        <details><summary>Quem sou eu <span class="plus">+</span></summary><div class="details-content">Um espaço para a tua apresentação pessoal, escrita na tua voz e sem parecer um currículo.</div></details>
+        <details><summary>Formação <span class="plus">+</span></summary><div class="details-content">Aqui entra a tua formação artística, teatro, circo, voz e restantes especializações.</div></details>
+        <details><summary>O meu percurso <span class="plus">+</span></summary><div class="details-content">Uma linha de tempo simples com os momentos mais importantes do teu percurso profissional.</div></details>
+      </div>
+      <a class="view-all" href="#contacto" style="display:inline-block;margin-top:25px;color:var(--lime)">Ler mais sobre mim&nbsp; →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section featured" id="projetos">
+  <div class="featured-head">
+    <div><div class="section-label">Projetos em destaque</div><h2>O que estou a criar.</h2></div>
+    <a class="view-all" href="#galeria">Ver todos os projetos <span>→</span></a>
+  </div>
+  <div class="project-grid">
+    <a class="card" href="#contacto"><img src="assets/tom-02-neon.jpg" alt=""><div class="card-copy"><h3>Certamente que não é Certo</h3><p>Livro · Criação</p></div></a>
+    <a class="card" href="#contacto"><img src="assets/tom-03-london.jpg" alt=""><div class="card-copy"><h3>Entramos em Contacto</h3><p>Teatro musical</p></div></a>
+    <a class="card" href="#contacto"><img src="assets/tom-01-market.jpg" alt=""><div class="card-copy"><h3>Showreel</h3><p>Vídeo · Performance</p></div></a>
+  </div>
+</section>
+
+<section class="section gallery" id="galeria">
+  <div class="gallery-head">
+    <div><div class="section-label">Galeria</div><h2>Imagens.</h2></div>
+    <a class="view-all" href="#contacto">Ver galeria completa <span>→</span></a>
+  </div>
+  <div class="gallery-grid">
+    <a href="assets/tom-01-market.jpg"><img src="assets/tom-01-market.jpg" alt="Tomás Fontes"></a>
+    <a href="assets/tom-02-neon.jpg"><img src="assets/tom-02-neon.jpg" alt="Tomás Fontes"></a>
+    <a href="assets/tom-03-london.jpg"><img src="assets/tom-03-london.jpg" alt="Tomás Fontes"></a>
+    <a href="assets/tom-04-portrait.jpg"><img src="assets/tom-04-portrait.jpg" alt="Tomás Fontes"></a>
+    <a href="assets/tom-02-neon.jpg"><img src="assets/tom-02-neon.jpg" alt="Tomás Fontes"></a>
+    <a href="assets/tom-01-market.jpg"><img src="assets/tom-01-market.jpg" alt="Tomás Fontes"></a>
+  </div>
+</section>
+
+<section class="section contact" id="contacto">
+  <div class="section-label">Vamos manter contacto</div>
+  <h2>Contacto<span style="color:var(--lime)">.</span></h2>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:contacto@tomasfontes.com"><div class="contact-icon">✉</div><div><div class="contact-value">contacto@tomasfontes.com</div><div class="contact-type">Email</div></div></a>
+    <a class="contact-card" href="https://instagram.com/otomasfontes" target="_blank"><div class="contact-icon">◎</div><div><div class="contact-value">@otomasfontes</div><div class="contact-type">Instagram</div></div></a>
+    <a class="contact-card" href="https://www.tiktok.com/@otomasfontes" target="_blank"><div class="contact-icon">♪</div><div><div class="contact-value">@otomasfontes</div><div class="contact-type">TikTok</div></div></a>
+    <a class="contact-card" href="https://www.youtube.com/watch?v=bKcbUy0W2Dk" target="_blank"><div class="contact-icon">▶</div><div><div class="contact-value">Showreel</div><div class="contact-type">YouTube</div></div></a>
+  </div>
 </section>
 </main>
 
-<footer><span>© 2026 Tomás Fontes</span><span>tomasfontes.com</span></footer>
+<footer>© 2026 Tomás Fontes · tomasfontes.com</footer>
 
 <script>
-window.addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("hide"),650));
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50));
 
-const hero=document.querySelector(".hero"), title=document.getElementById("heroTitle");
-const word=document.getElementById("movingWord");
-const p1=document.getElementById("parallax1"), p2=document.getElementById("parallax2");
-
-function progress(el){
-  const r=el.getBoundingClientRect(), h=innerHeight;
-  return Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));
-}
-function animate(){
-  const hp=Math.min(1,Math.max(0,window.scrollY/(hero.offsetHeight-innerHeight)));
-  title.style.transform=`translateY(${hp*42}vh) scale(${1-hp*.5})`;
-  title.style.opacity=1-hp*.75;
-  const sp=progress(document.querySelector(".statement"));
-  word.style.transform=`translateX(${(sp-.5)*38}vw)`;
-  const i1=progress(document.querySelectorAll(".image-section")[0]);
-  p1.style.transform=`scale(${1.18-i1*.12}) translateY(${(i1-.5)*12}vh)`;
-  const i2=progress(document.querySelectorAll(".image-section")[1]);
-  p2.style.transform=`scale(${1.18-i2*.12}) translateY(${(i2-.5)*12}vh)`;
-  requestAnimationFrame(animate);
-}
-requestAnimationFrame(animate);
-
-let muted=true;
-document.getElementById("sound").addEventListener("click",()=>{
-  const iframe=document.getElementById("yt");
-  iframe.src=`https://www.youtube-nocookie.com/embed/bKcbUy0W2Dk?autoplay=1&mute=0&controls=0&loop=1&playlist=bKcbUy0W2Dk&modestbranding=1&rel=0&playsinline=1`;
-  muted=false;
-  document.getElementById("sound").textContent="🔊";
-});
 </script>
 </body>
 </html>
