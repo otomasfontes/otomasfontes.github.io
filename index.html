@@ -31,7 +31,7 @@ img{max-width:100%;display:block}
 .site-nav.scrolled{background:rgba(8,9,11,.76);backdrop-filter:blur(16px)}
 .logo{font-weight:700;letter-spacing:-.055em;font-size:1.05rem}
 .nav-links{display:flex;gap:30px;font-size:.68rem;text-transform:uppercase;letter-spacing:.15em}
-.nav-links a:hover{color:var(--lime)}
+.nav-links a:hover{color:var(--pink)}
 .menu-button{display:none;border:0;background:none;color:#fff;font-size:1.6rem;padding:0}
 .hero{
   min-height:100svh;position:relative;display:flex;align-items:flex-end;
@@ -57,7 +57,7 @@ img{max-width:100%;display:block}
 }
 .hero-tools{display:flex;align-items:center;gap:24px}
 .socials{display:flex;gap:18px;align-items:center}
-.socials a{width:25px;height:25px;display:grid;place-items:center;color:var(--lime);transition:transform .2s}
+.socials a{width:25px;height:25px;display:grid;place-items:center;color:var(--pink);transition:transform .2s}
 .socials a:hover{transform:translateY(-4px)}
 .socials svg{width:20px;height:20px;fill:currentColor}
 .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase}
@@ -67,11 +67,11 @@ img{max-width:100%;display:block}
   width:48px;height:48px;border:1px solid rgba(255,255,255,.45);border-radius:50%;
   background:rgba(0,0,0,.18);color:#fff;backdrop-filter:blur(10px);cursor:pointer;
 }
-.sound:hover{background:var(--lime);color:#111;border-color:var(--lime)}
+.sound:hover{background:var(--pink);color:#111;border-color:var(--pink)}
 
 .section{padding:clamp(80px,11vw,150px) clamp(20px,5vw,72px)}
 .section-dark{background:var(--bg)}
-.section-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.17em;color:var(--lime);font-weight:700}
+.section-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.17em;color:var(--pink);font-weight:700}
 .about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(35px,7vw,110px);align-items:center}
 .about-image{aspect-ratio:4/5;overflow:hidden;background:#222}
 .about-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -89,18 +89,20 @@ img{max-width:100%;display:block}
   font-weight:500;font-size:.92rem;
 }
 .accordion summary::-webkit-details-marker{display:none}
-.plus{font-size:1.4rem;color:var(--lime);font-weight:400;transition:transform .25s}
+.plus{font-size:1.4rem;color:var(--pink);font-weight:400;transition:transform .25s}
 details[open] .plus{transform:rotate(45deg)}
 .details-content{padding:0 30px 20px 0;color:#bcbec3;line-height:1.55;font-size:.9rem}
 
-.featured{background:#0d0f12}
+ .featured{background:#0d0f12;position:relative}
+.featured::before{content:"xoxo";position:absolute;right:4vw;top:8vw;color:var(--pink);font-family:var(--serif);font-style:italic;font-size:1.2rem;transform:rotate(-8deg)}
+
 .featured-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}
 .featured-head h2,.gallery-head h2{
   font:600 clamp(2.8rem,6vw,6.4rem)/.86 var(--serif);
   letter-spacing:-.06em;margin:10px 0 0;
 }
 .view-all{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:#fff}
-.view-all span{color:var(--lime);font-size:1.2rem;margin-left:8px}
+.view-all span{color:var(--pink);font-size:1.2rem;margin-left:8px}
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{position:relative;aspect-ratio:1/1.06;overflow:hidden;border-radius:8px;background:#1b1d21}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
@@ -108,7 +110,7 @@ details[open] .plus{transform:rotate(45deg)}
 .card:hover img{transform:scale(1.06);filter:saturate(1.1)}
 .card-copy{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}
 .card-copy h3{font:600 clamp(1.7rem,3vw,3rem)/.9 var(--serif);margin:0 0 9px;letter-spacing:-.04em}
-.card-copy p{margin:0;color:var(--lime);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.card-copy p{margin:0;color:var(--pink);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
 
 .gallery{background:var(--bg)}
 .gallery-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}
@@ -124,19 +126,20 @@ details[open] .plus{transform:rotate(45deg)}
              radial-gradient(circle at 80% 100%,#d4f000 0,transparent 34%),#0b0d14;
 }
 .contact h2{
-  font:700 clamp(4rem,10vw,10rem)/.8 var(--sans);
+  font:700 clamp(4rem,10vw,10rem)/.82 var(--sans);
   text-transform:uppercase;letter-spacing:-.075em;margin:12px 0 55px;
 }
-.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
+.contact-kicker{font-size:.9rem}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left;max-width:1050px;margin:0 auto}
 .contact-card{
   border:1px solid var(--line);padding:24px;min-height:135px;
   display:flex;flex-direction:column;justify-content:space-between;
   background:rgba(0,0,0,.12);transition:background .25s,transform .25s;
 }
 .contact-card:hover{background:rgba(217,255,33,.1);transform:translateY(-4px)}
-.contact-icon{color:var(--lime);font-size:1.4rem}
+.contact-icon{color:var(--pink);font-size:1.4rem}
 .contact-value{font-size:.9rem;word-break:break-word}
-.contact-type{font-size:.57rem;color:var(--lime);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-top:7px}
+.contact-type{font-size:.57rem;color:var(--pink);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-top:7px}
 footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);display:flex;justify-content:center;color:#707176;font-size:.58rem;text-transform:uppercase;letter-spacing:.1em}
 
 @media(max-width:800px){
@@ -145,6 +148,7 @@ footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);displa
   .menu-button{display:block}
   .hero{min-height:100svh}
   .hero-photo{object-position:58% center}
+  .hero::after{background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.76),transparent 52%)}
   .hero-content{padding:0 20px 28px;display:block}
   .hero-title{font-size:clamp(3.5rem,17vw,6.8rem);line-height:.84}
   .hero-tools{margin-top:30px;justify-content:space-between}
@@ -162,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);displa
   .card{aspect-ratio:1/.92}
   .gallery-grid{grid-template-columns:repeat(3,1fr);gap:4px}
   .contact h2{font-size:clamp(3.4rem,15vw,6.5rem);margin-bottom:38px}
-  .contact-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .contact-grid{grid-template-columns:1fr;gap:10px}
   .contact-card{min-height:120px;padding:17px}
   .contact-value{font-size:.76rem}
   footer{padding:20px}
@@ -179,8 +183,8 @@ footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);displa
 <header class="site-nav" id="nav">
   <a class="logo" href="#top">TF.</a>
   <nav class="nav-links">
-    <a href="#sobre">Sobre mim</a>
-    <a href="#projetos">Projetos</a>
+    <a href="sobre.html">Sobre mim</a>
+    <a href="projetos.html">Projetos</a>
     <a href="#galeria">Galeria</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -196,10 +200,10 @@ footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);displa
       <div class="socials" aria-label="Redes sociais">
         <a href="https://instagram.com/otomasfontes" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm10.6 1.65a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2A2.8 2.8 0 1 0 12 14.8 2.8 2.8 0 0 0 12 9.2z"/></svg></a>
         <a href="https://www.tiktok.com/@otomasfontes" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15.6 2h3.1c.3 1.7 1.3 3.1 3.3 3.7v3.2c-1.2 0-2.4-.3-3.4-.9v7.1a6 6 0 1 1-5.2-5.9v3.3a2.7 2.7 0 1 0 2 2.6V2z"/></svg></a>
-        <a href="https://www.youtube.com/watch?v=bKcbUy0W2Dk" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9zM9.7 15.8V8.2l6.5 3.8-6.5 3.8z"/></svg></a>
         <a href="mailto:contacto@tomasfontes.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3.2v.4l9 5.7 9-5.7v-.4H3zm18 2.8-8.4 5.3a1.1 1.1 0 0 1-1.2 0L3 10v8h18v-8z"/></svg></a>
+        <a href="tel:+35193681177" aria-label="Telefone"><svg viewBox="0 0 24 24"><path d="M6.6 2.5 9 2a1.5 1.5 0 0 1 1.7.9l1.1 3a1.5 1.5 0 0 1-.4 1.6L10 8.8a13.5 13.5 0 0 0 5.2 5.2l1.3-1.4a1.5 1.5 0 0 1 1.6-.4l3 1.1a1.5 1.5 0 0 1 .9 1.7l-.5 2.4a2 2 0 0 1-2 1.6C10.8 18.6 5.4 13.2 5 4.5a2 2 0 0 1 1.6-2z"/></svg></a>
       </div>
-      <div class="scroll-cue"><span>↓</span>Scroll</div>
+
     </div>
   </div>
 </section>
@@ -215,15 +219,15 @@ footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);displa
         <details><summary>Formação <span class="plus">+</span></summary><div class="details-content">Aqui entra a tua formação artística, teatro, circo, voz e restantes especializações.</div></details>
         <details><summary>O meu percurso <span class="plus">+</span></summary><div class="details-content">Uma linha de tempo simples com os momentos mais importantes do teu percurso profissional.</div></details>
       </div>
-      <a class="view-all" href="#contacto" style="display:inline-block;margin-top:25px;color:var(--lime)">Ler mais sobre mim&nbsp; →</a>
+      <a class="view-all" href="sobre.html" style="display:inline-block;margin-top:25px;color:var(--pink)">Ler mais sobre mim&nbsp; →</a>
     </div>
   </div>
 </section>
 
 <section class="section featured" id="projetos">
   <div class="featured-head">
-    <div><div class="section-label">Projetos em destaque</div><h2>O que estou a criar.</h2></div>
-    <a class="view-all" href="#galeria">Ver todos os projetos <span>→</span></a>
+    <div><div class="section-label">Projetos em destaque</div><h2>Projetos em destaque</h2></div>
+    <a class="view-all" href="projetos.html">Ver todos os projetos <span>→</span></a>
   </div>
   <div class="project-grid">
     <a class="card" href="#contacto"><img src="assets/tom-02-neon.jpg" alt=""><div class="card-copy"><h3>Certamente que não é Certo</h3><p>Livro · Criação</p></div></a>
@@ -249,12 +253,11 @@ footer{border-top:1px solid var(--line);padding:24px clamp(20px,5vw,72px);displa
 
 <section class="section contact" id="contacto">
   <div class="section-label">Vamos manter contacto</div>
-  <h2>Contacto<span style="color:var(--lime)">.</span></h2>
+  <h2>Contacto<span style="color:var(--pink)">.</span></h2>
   <div class="contact-grid">
     <a class="contact-card" href="mailto:contacto@tomasfontes.com"><div class="contact-icon">✉</div><div><div class="contact-value">contacto@tomasfontes.com</div><div class="contact-type">Email</div></div></a>
     <a class="contact-card" href="https://instagram.com/otomasfontes" target="_blank"><div class="contact-icon">◎</div><div><div class="contact-value">@otomasfontes</div><div class="contact-type">Instagram</div></div></a>
-    <a class="contact-card" href="https://www.tiktok.com/@otomasfontes" target="_blank"><div class="contact-icon">♪</div><div><div class="contact-value">@otomasfontes</div><div class="contact-type">TikTok</div></div></a>
-    <a class="contact-card" href="https://www.youtube.com/watch?v=bKcbUy0W2Dk" target="_blank"><div class="contact-icon">▶</div><div><div class="contact-value">Showreel</div><div class="contact-type">YouTube</div></div></a>
+    <a class="contact-card" href="tel:+35193681177"><div class="contact-icon">⌕</div><div><div class="contact-value">+351 936 811 77</div><div class="contact-type">Telefone</div></div></a>
   </div>
 </section>
 </main>
